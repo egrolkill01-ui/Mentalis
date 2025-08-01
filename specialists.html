@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html>
+<head>
+            <style>/* Основные стили */
+:root {
+    --primary: #4a89dc;
+    --primary-dark: #3a70c2;
+    --secondary: #e6e9ed;
+    --text: #333;
+    --light-text: #777;
+    --white: #fff;
+    --gray-bg: #f5f7fa;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    --psychiatrist: #8e44ad;
+    --psychotherapist: #e74c3c;
+    --psychologist: #3498db;
+    --neurologist: #16a085;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    background-color: var(--gray-bg);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.btn-outline:hover {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.btn-more {
+    background-color: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    width: 100%;
+    margin-top: 15px;
+}
+
+.btn-more:hover {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.btn-large {
+    padding: 15px 30px;
+    font-size: 1.1rem;
+}
+
+/* Шапка */
+.specialists-header {
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 15px 0;
+}
+
+.specialists-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav a:hover, nav a.active {
+    color: var(--primary);
+}
+
+/* Герой */
+.specialists-hero {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: var(--white);
+    padding: 80px 0;
+    text-align: center;
+}
+
+.specialists-hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.specialists-hero p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Фильтр */
+.specialists-filter {
+    background-color: var(--white);
+    padding: 30px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+
+.filter-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    border-radius: 20px;
+    background-color: var(--secondary);
+    color: var(--text);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.search-box {
+    position: relative;
+    max-width: 400px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 15px 10px 40px;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--secondary);
+}
+
+.search-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--light-text);
+}
+
+/* Список специалистов */
+.specialists-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.specialist-card {
+    background-color: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.specialist-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.specialist-card:hover .card-image img {
+    transform: scale(1.05);
+}
+
+.badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: white;
+}
+
+.badge[data-speciality="psychiatrist"],
+.badge:contains("Психиатр") {
+    background-color: var(--psychiatrist);
+}
+
+.badge[data-speciality="psychotherapist"],
+.badge:contains("Психотерапевт") {
+    background-color: var(--psychotherapist);
+}
+
+.badge[data-speciality="psychologist"],
+.badge:contains("Психолог") {
+    background-color: var(--psychologist);
+}
+
+.badge[data-speciality="neurologist"],
+.badge:contains("Невролог") {
+    background-color: var(--neurologist);
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    margin: 0 0 5px;
+    color: var(--text);
+}
+
+.speciality {
+    color: var(--light-text);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.stars {
+    color: #f1c40f;
+    margin-right: 10px;
+}
+
+.experience {
+    display: flex;
+    align-items: center;
+    color: var(--light-text);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.experience i {
+    margin-right: 5px;
+    color: var(--primary);
+}
+
+.price {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.card-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+    padding: 0 20px;
+    background-color: #f9f9f9;
+}
+
+.card-details.active {
+    max-height: 500px;
+    padding: 20px;
+}
+
+.card-details h4 {
+    color: var(--primary);
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.card-details ul {
+    padding-left: 20px;
+    margin-bottom: 15px;
+}
+
+.card-details li {
+    margin-bottom: 5px;
+}
+
+.card-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.card-buttons .btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+/* CTA секция */
+.specialists-cta {
+    background-color: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 60px 0;
+    margin-top: 40px;
+}
+
+.specialists-cta h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.specialists-cta p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 25px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .specialists-header .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .specialists-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .card-buttons {
+        flex-direction: column;
+    }
+}</style>
+        </head>
+        <body>
+            
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наши специалисты | Менталис</title>
+    <link rel="stylesheet" href="../styles/specialists.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+
+    <header class="specialists-header">
+        <div class="container">
+            <a href="index.html" class="logo">Менталис</a>
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="services/therapy.html">Услуги</a>
+                <a href="about.html">О расстройствах</a>
+                <a href="specialists.html" class="active">Специалисты</a>
+            </nav>
+            <button class="btn btn-primary">Записаться</button>
+        </div>
+    </header>
+
+    <section class="specialists-hero">
+        <div class="container">
+            <h1>Наши специалисты</h1>
+            <p>Профессионалы с большим опытом работы в области психического здоровья</p>
+        </div>
+    </section>
+
+    <section class="specialists-filter">
+        <div class="container">
+            <div class="filter-options">
+                <button class="filter-btn active" data-speciality="all">Все</button>
+                <button class="filter-btn" data-speciality="psychiatrist">Психиатры</button>
+                <button class="filter-btn" data-speciality="psychotherapist">Психотерапевты</button>
+                <button class="filter-btn" data-speciality="psychologist">Психологи</button>
+                <button class="filter-btn" data-speciality="neurologist">Неврологи</button>
+            </div>
+            <div class="search-box">
+                <input type="text" placeholder="Найти специалиста...">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="specialists-list">
+        <div class="container">
+            <div class="specialists-grid">
+                <!-- Специалист 1 -->
+                <div class="specialist-card" data-speciality="psychiatrist" data-experience="15" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+                    <div class="card-image">
+                        <img src="&lt;!DOCTYPE html&gt;
+&lt;html lang=" ru"="">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наши специалисты | Менталис</title>
+    <link rel="stylesheet" href="../styles/specialists.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+
+    <header class="specialists-header">
+        <div class="container">
+            <a href="../index.html" class="logo">Менталис</a>
+            <nav>
+                <a href="../index.html">Главная</a>
+                <a href="../services/therapy.html">Услуги</a>
+                <a href="../about/disorders.html">О расстройствах</a>
+                <a href="team.html" class="active">Специалисты</a>
+            </nav>
+            <button class="btn btn-primary">Записаться</button>
+        </div>
+    </header>
+
+    <section class="specialists-hero">
+        <div class="container">
+            <h1>Наши специалисты</h1>
+            <p>Профессионалы с большим опытом работы в области психического здоровья</p>
+        </div>
+    </section>
+
+    <section class="specialists-filter">
+        <div class="container">
+            <div class="filter-options">
+                <button class="filter-btn active" data-speciality="all">Все</button>
+                <button class="filter-btn" data-speciality="psychiatrist">Психиатры</button>
+                <button class="filter-btn" data-speciality="psychotherapist">Психотерапевты</button>
+                <button class="filter-btn" data-speciality="psychologist">Психологи</button>
+                <button class="filter-btn" data-speciality="neurologist">Неврологи</button>
+            </div>
+            <div class="search-box">
+                <input type="text" placeholder="Найти специалиста...">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="specialists-list">
+        <div class="container">
+            <div class="specialists-grid">
+                <!-- Специалист 1 -->
+                <div class="specialist-card" data-speciality="psychiatrist" data-experience="15" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+                    <div class="card-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8aVByWVc_weuEHfCQOo9BIz1Q8UMhF0aOXg&amp;s" alt="Доктор Иванова">
+                        <div class="badge">Психиатр</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Иванова Мария Сергеевна</h3>
+                        <p class="speciality">Врач-психиатр, доктор медицинских наук</p>
+                        <div class="rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span>4.7 (128 отзывов)</span>
+                        </div>
+                        <div class="experience">
+                            <i class="fas fa-briefcase"></i>
+                            <span>15 лет опыта</span>
+                        </div>
+                        <div class="price">5 000 ₽/сессия</div>
+                        <button class="btn btn-more">Подробнее</button>
+                    </div>
+                    <div class="card-details">
+                        <h4>Специализация:</h4>
+                        <ul>
+                            <li>Депрессивные расстройства</li>
+                            <li>Биполярное аффективное расстройство</li>
+                            <li>Фармакотерапия</li>
+                        </ul>
+                        <h4>Образование:</h4>
+                        <p>МГМУ им. Сеченова, ординатура по психиатрии</p>
+                        <div class="card-buttons">
+                            <button class="btn btn-outline">
+                                <i class="far fa-calendar-alt"></i> Записаться
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="far fa-user"></i> Профиль
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Специалист 2 -->
+                <div class="specialist-card" data-speciality="psychotherapist" data-experience="8" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+                    <div class="card-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8aVByWVc_weuEHfCQOo9BIz1Q8UMhF0aOXg&amp;s" alt="Доктор Петров">
+                        <div class="badge">Психотерапевт</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Петров Алексей Владимирович</h3>
+                        <p class="speciality">Когнитивно-поведенческий терапевт</p>
+                        <div class="rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span>5.0 (87 отзывов)</span>
+                        </div>
+                        <div class="experience">
+                            <i class="fas fa-briefcase"></i>
+                            <span>8 лет опыта</span>
+                        </div>
+                        <div class="price">4 500 ₽/сессия</div>
+                        <button class="btn btn-more">Подробнее</button>
+                    </div>
+                    <div class="card-details">
+                        <h4>Специализация:</h4>
+                        <ul>
+                            <li>Тревожные расстройства</li>
+                            <li>ОКР</li>
+                            <li>КПТ</li>
+                        </ul>
+                        <h4>Образование:</h4>
+                        <p>МГУ, сертификация по КПТ</p>
+                        <div class="card-buttons">
+                            <button class="btn btn-outline">
+                                <i class="far fa-calendar-alt"></i> Записаться
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="far fa-user"></i> Профиль
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Специалист 3 -->
+                <div class="specialist-card" data-speciality="psychologist" data-experience="6" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+                    <div class="card-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8aVByWVc_weuEHfCQOo9BIz1Q8UMhF0aOXg&amp;s" alt="Доктор Сидорова">
+                        <div class="badge">Психолог</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Сидорова Елена Викторовна</h3>
+                        <p class="speciality">Клинический психолог</p>
+                        <div class="rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span>4.2 (64 отзыва)</span>
+                        </div>
+                        <div class="experience">
+                            <i class="fas fa-briefcase"></i>
+                            <span>6 лет опыта</span>
+                        </div>
+                        <div class="price">3 800 ₽/сессия</div>
+                        <button class="btn btn-more">Подробнее</button>
+                    </div>
+                    <div class="card-details">
+                        <h4>Специализация:</h4>
+                        <ul>
+                            <li>Семейная психология</li>
+                            <li>Кризисные состояния</li>
+                            <li>Арт-терапия</li>
+                        </ul>
+                        <h4>Образование:</h4>
+                        <p>СПбГУ, магистр психологии</p>
+                        <div class="card-buttons">
+                            <button class="btn btn-outline">
+                                <i class="far fa-calendar-alt"></i> Записаться
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="far fa-user"></i> Профиль
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Специалист 4 -->
+                <div class="specialist-card" data-speciality="neurologist" data-experience="12" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+                    <div class="card-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8aVByWVc_weuEHfCQOo9BIz1Q8UMhF0aOXg&amp;s" alt="Доктор Кузнецов">
+                        <div class="badge">Невролог</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Кузнецов Дмитрий Игоревич</h3>
+                        <p class="speciality">Врач-невролог, эпилептолог</p>
+                        <div class="rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span>4.9 (112 отзывов)</span>
+                        </div>
+                        <div class="experience">
+                            <i class="fas fa-briefcase"></i>
+                            <span>12 лет опыта</span>
+                        </div>
+                        <div class="price">4 200 ₽/сессия</div>
+                        <button class="btn btn-more">Подробнее</button>
+                    </div>
+                    <div class="card-details">
+                        <h4>Специализация:</h4>
+                        <ul>
+                            <li>Неврологические расстройства</li>
+                            <li>Эпилепсия</li>
+                            <li>Синдром дефицита внимания</li>
+                        </ul>
+                        <h4>Образование:</h4>
+                        <p>РНИМУ им. Пирогова</p>
+                        <div class="card-buttons">
+                            <button class="btn btn-outline">
+                                <i class="far fa-calendar-alt"></i> Записаться
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="far fa-user"></i> Профиль
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Специалист 5 -->
+                <div class="specialist-card" data-speciality="psychotherapist" data-experience="10" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+                    <div class="card-image">
+                        <img src="#" alt="Доктор Волкова">
+                        <div class="badge">Психотерапевт</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Волкова Анна Михайловна</h3>
+                        <p class="speciality">Гештальт-терапевт</p>
+                        <div class="rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span>4.6 (93 отзыва)</span>
+                        </div>
+                        <div class="experience">
+                            <i class="fas fa-briefcase"></i>
+                            <span>10 лет опыта</span>
+                        </div>
+                        <div class="price">4 000 ₽/сессия</div>
+                        <button class="btn btn-more">Подробнее</button>
+                    </div>
+                    <div class="card-details">
+                        <h4>Специализация:</h4>
+                        <ul>
+                            <li>Личностные расстройства</li>
+                            <li>ПТСР</li>
+                            <li>Гештальт-терапия</li>
+                        </ul>
+                        <h4>Образование:</h4>
+                        <p>МГППУ, сертификация по гештальт-терапии</p>
+                        <div class="card-buttons">
+                            <button class="btn btn-outline">
+                                <i class="far fa-calendar-alt"></i> Записаться
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="far fa-user"></i> Профиль
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Специалист 6 -->
+                <div class="specialist-card" data-speciality="psychiatrist" data-experience="20" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+                    <div class="card-image">
+                        <img src="#" alt="Доктор Смирнов">
+                        <div class="badge">Психиатр</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Смирнов Павел Олегович</h3>
+                        <p class="speciality">Детский психиатр</p>
+                        <div class="rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span>4.8 (156 отзывов)</span>
+                        </div>
+                        <div class="experience">
+                            <i class="fas fa-briefcase"></i>
+                            <span>20 лет опыта</span>
+                        </div>
+                        <div class="price">5 500 ₽/сессия</div>
+                        <button class="btn btn-more">Подробнее</button>
+                    </div>
+                    <div class="card-details">
+                        <h4>Специализация:</h4>
+                        <ul>
+                            <li>Детская психиатрия</li>
+                            <li>Аутизм</li>
+                            <li>СДВГ</li>
+                        </ul>
+                        <h4>Образование:</h4>
+                        <p>РМАНПО, детская психиатрия</p>
+                        <div class="card-buttons">
+                            <button class="btn btn-outline">
+                                <i class="far fa-calendar-alt"></i> Записаться
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="far fa-user"></i> Профиль
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="specialists-cta">
+        <div class="container">
+            <h2>Не можете выбрать специалиста?</h2>
+            <p>Пройдите короткий тест, и мы подберем для вас идеального врача</p>
+            <button class="btn btn-primary btn-large">Подобрать специалиста</button>
+        </div>
+    </section>
+
+    <script src="../scripts/specialists.js"></script>
+
+" alt="Доктор Иванова"&gt;
+                        <div class="badge">Психиатр</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Иванова Мария Сергеевна</h3>
+                        <p class="speciality">Врач-психиатр, доктор медицинских наук</p>
+                        <div class="rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span>4.7 (128 отзывов)</span>
+                        </div>
+                        <div class="experience">
+                            <i class="fas fa-briefcase"></i>
+                            <span>15 лет опыта</span>
+                        </div>
+                        <div class="price">5 000 ₽/сессия</div>
+                        <button class="btn btn-more">Подробнее</button>
+                    </div>
+                    <div class="card-details">
+                        <h4>Специализация:</h4>
+                        <ul>
+                            <li>Депрессивные расстройства</li>
+                            <li>Биполярное аффективное расстройство</li>
+                            <li>Фармакотерапия</li>
+                        </ul>
+                        <h4>Образование:</h4>
+                        <p>МГМУ им. Сеченова, ординатура по психиатрии</p>
+                        <div class="card-buttons">
+                            <button class="btn btn-outline">
+                                <i class="far fa-calendar-alt"></i> Записаться
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="far fa-user"></i> Профиль
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Специалист 2 -->
+                <div class="specialist-card" data-speciality="psychotherapist" data-experience="8" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+                    <div class="card-image">
+                        <img src="https://gp115.mos.ru/_photo/photo_15_11_04_15_11_2024.jpg" alt="Доктор Петров">
+                        <div class="badge">Психотерапевт</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Петров Алексей Владимирович</h3>
+                        <p class="speciality">Когнитивно-поведенческий терапевт</p>
+                        <div class="rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span>5.0 (87 отзывов)</span>
+                        </div>
+                        <div class="experience">
+                            <i class="fas fa-briefcase"></i>
+                            <span>8 лет опыта</span>
+                        </div>
+                        <div class="price">4 500 ₽/сессия</div>
+                        <button class="btn btn-more">Подробнее</button>
+                    </div>
+                    <div class="card-details">
+                        <h4>Специализация:</h4>
+                        <ul>
+                            <li>Тревожные расстройства</li>
+                            <li>ОКР</li>
+                            <li>КПТ</li>
+                        </ul>
+                        <h4>Образование:</h4>
+                        <p>МГУ, сертификация по КПТ</p>
+                        <div class="card-buttons">
+                            <button class="btn btn-outline">
+                                <i class="far fa-calendar-alt"></i> Записаться
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="far fa-user"></i> Профиль
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Специалист 3 -->
+                <div class="specialist-card" data-speciality="psychologist" data-experience="6" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+                    <div class="card-image">
+                        <img src="https://media.fulledu.ru/documents/images/2018.04.13.10/article/5ad1075739d49817ab1bf08b.jpg" alt="Доктор Сидорова">
+                        <div class="badge">Психолог</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Сидорова Елена Викторовна</h3>
+                        <p class="speciality">Клинический психолог</p>
+                        <div class="rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span>4.2 (64 отзыва)</span>
+                        </div>
+                        <div class="experience">
+                            <i class="fas fa-briefcase"></i>
+                            <span>6 лет опыта</span>
+                        </div>
+                        <div class="price">3 800 ₽/сессия</div>
+                        <button class="btn btn-more">Подробнее</button>
+                    </div>
+                    <div class="card-details">
+                        <h4>Специализация:</h4>
+                        <ul>
+                            <li>Семейная психология</li>
+                            <li>Кризисные состояния</li>
+                            <li>Арт-терапия</li>
+                        </ul>
+                        <h4>Образование:</h4>
+                        <p>СПбГУ, магистр психологии</p>
+                        <div class="card-buttons">
+                            <button class="btn btn-outline">
+                                <i class="far fa-calendar-alt"></i> Записаться
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="far fa-user"></i> Профиль
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Специалист 4 -->
+                <div class="specialist-card" data-speciality="neurologist" data-experience="12" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+                    <div class="card-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRj9FuQFkhEMH71VUEGTHFcU7GKDadTYFWo2w&amp;s" alt="Доктор Кузнецов">
+                        <div class="badge">Невролог</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Кузнецов Дмитрий Игоревич</h3>
+                        <p class="speciality">Врач-невролог, эпилептолог</p>
+                        <div class="rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span>4.9 (112 отзывов)</span>
+                        </div>
+                        <div class="experience">
+                            <i class="fas fa-briefcase"></i>
+                            <span>12 лет опыта</span>
+                        </div>
+                        <div class="price">4 200 ₽/сессия</div>
+                        <button class="btn btn-more">Подробнее</button>
+                    </div>
+                    <div class="card-details">
+                        <h4>Специализация:</h4>
+                        <ul>
+                            <li>Неврологические расстройства</li>
+                            <li>Эпилепсия</li>
+                            <li>Синдром дефицита внимания</li>
+                        </ul>
+                        <h4>Образование:</h4>
+                        <p>РНИМУ им. Пирогова</p>
+                        <div class="card-buttons">
+                            <button class="btn btn-outline">
+                                <i class="far fa-calendar-alt"></i> Записаться
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="far fa-user"></i> Профиль
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Специалист 5 -->
+                <div class="specialist-card" data-speciality="psychotherapist" data-experience="10" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+                    <div class="card-image">
+                        <img src="https://img.freepik.com/free-photo/doctor-holding-clipboard-looking-camera_23-2148285743.jpg" alt="Доктор Волкова">
+                        <div class="badge">Психотерапевт</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Волкова Анна Михайловна</h3>
+                        <p class="speciality">Гештальт-терапевт</p>
+                        <div class="rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span>4.6 (93 отзыва)</span>
+                        </div>
+                        <div class="experience">
+                            <i class="fas fa-briefcase"></i>
+                            <span>10 лет опыта</span>
+                        </div>
+                        <div class="price">4 000 ₽/сессия</div>
+                        <button class="btn btn-more">Подробнее</button>
+                    </div>
+                    <div class="card-details">
+                        <h4>Специализация:</h4>
+                        <ul>
+                            <li>Личностные расстройства</li>
+                            <li>ПТСР</li>
+                            <li>Гештальт-терапия</li>
+                        </ul>
+                        <h4>Образование:</h4>
+                        <p>МГППУ, сертификация по гештальт-терапии</p>
+                        <div class="card-buttons">
+                            <button class="btn btn-outline">
+                                <i class="far fa-calendar-alt"></i> Записаться
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="far fa-user"></i> Профиль
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Специалист 6 -->
+                <div class="specialist-card" data-speciality="psychiatrist" data-experience="20" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+                    <div class="card-image">
+                        <img src="https://lahtaclinic.ru/wp-content/uploads/2023/02/smiling-doctor-with-strethoscope-isolated-grey.jpeg" alt="Доктор Смирнов">
+                        <div class="badge">Психиатр</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Смирнов Павел Олегович</h3>
+                        <p class="speciality">Детский психиатр</p>
+                        <div class="rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span>4.8 (156 отзывов)</span>
+                        </div>
+                        <div class="experience">
+                            <i class="fas fa-briefcase"></i>
+                            <span>20 лет опыта</span>
+                        </div>
+                        <div class="price">5 500 ₽/сессия</div>
+                        <button class="btn btn-more">Подробнее</button>
+                    </div>
+                    <div class="card-details">
+                        <h4>Специализация:</h4>
+                        <ul>
+                            <li>Детская психиатрия</li>
+                            <li>Аутизм</li>
+                            <li>СДВГ</li>
+                        </ul>
+                        <h4>Образование:</h4>
+                        <p>РМАНПО, детская психиатрия</p>
+                        <div class="card-buttons">
+                            <button class="btn btn-outline">
+                                <i class="far fa-calendar-alt"></i> Записаться
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="far fa-user"></i> Профиль
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="specialists-cta">
+        <div class="container">
+            <h2>Не можете выбрать специалиста?</h2>
+            <p>Пройдите короткий тест, и мы подберем для вас идеального врача</p>
+            <button class="btn btn-primary btn-large">Подобрать специалиста</button>
+        </div>
+    </section>
+
+    <script src="../scripts/specialists.js"></script>
+
+
+            <script>document.addEventListener('DOMContentLoaded', function() {
+    // Фильтрация специалистов
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const specialistCards = document.querySelectorAll('.specialist-card');
+    
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Активный класс для кнопок
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+            
+            const filterValue = this.dataset.speciality;
+            
+            // Фильтрация карточек
+            specialistCards.forEach(card => {
+                if (filterValue === 'all' || card.dataset.speciality === filterValue) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+    
+    // Раскрытие деталей карточки
+    const moreButtons = document.querySelectorAll('.btn-more');
+    
+    moreButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const card = this.closest('.specialist-card');
+            const details = card.querySelector('.card-details');
+            
+            // Закрываем другие открытые карточки
+            document.querySelectorAll('.card-details').forEach(item => {
+                if (item !== details && item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    item.previousElementSibling.querySelector('.btn-more').textContent = 'Подробнее';
+                }
+            });
+            
+            // Переключаем текущую карточку
+            details.classList.toggle('active');
+            this.textContent = details.classList.contains('active') ? 'Скрыть' : 'Подробнее';
+        });
+    });
+    
+    // Поиск специалистов
+    const searchInput = document.querySelector('.search-box input');
+    
+    searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        
+        specialistCards.forEach(card => {
+            const name = card.querySelector('h3').textContent.toLowerCase();
+            const speciality = card.querySelector('.speciality').textContent.toLowerCase();
+            
+            if (name.includes(searchTerm) || speciality.includes(searchTerm)) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+    
+    // Сортировка по опыту работы
+    const sortByExperience = (order) => {
+        const cardsArray = Array.from(specialistCards);
+        
+        cardsArray.sort((a, b) => {
+            const expA = parseInt(a.dataset.experience);
+            const expB = parseInt(b.dataset.experience);
+            
+            return order === 'asc' ? expA - expB : expB - expA;
+        });
+        
+        const grid = document.querySelector('.specialists-grid');
+        grid.innerHTML = '';
+        cardsArray.forEach(card => grid.appendChild(card));
+    };
+    
+    // Можно добавить кнопки для сортировки:
+    // <button onclick="sortByExperience('asc')">По возрастанию опыта</button>
+    // <button onclick="sortByExperience('desc')">По убыванию опыта</button>
+    
+    // Анимация при загрузке
+    const animateCards = () => {
+        specialistCards.forEach((card, index) => {
+            setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 100 * index);
+        });
+    };
+    
+    // Инициализация анимации
+    specialistCards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.5s, transform 0.5s';
+    });
+    
+    setTimeout(animateCards, 300);
+});</script>
+        
+    
+</body>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html>
+<head>
+            <style>/* Основные стили */
+:root {
+    --primary: #4a89dc;
+    --primary-dark: #3a70c2;
+    --secondary: #e6e9ed;
+    --text: #333;
+    --light-text: #777;
+    --white: #fff;
+    --gray-bg: #f5f7fa;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    background-color: var(--gray-bg);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--white);
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.btn-large {
+    padding: 15px 30px;
+    font-size: 1.1rem;
+}
+
+/* Шапка */
+.services-header {
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 15px 0;
+}
+
+.services-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav a:hover, nav a.active {
+    color: var(--primary);
+}
+
+/* Герой */
+.services-hero {
+    background: linear-gradient(135deg, #4a89dc 0%, #3a70c2 100%);
+    color: var(--white);
+    padding: 80px 0;
+    text-align: center;
+}
+
+.services-hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.services-hero p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Карточки услуг */
+.services-list {
+    padding: 60px 0;
+}
+
+.service-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.service-card {
+    background-color: var(--white);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    box-shadow: var(--box-shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.service-card .icon {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: var(--primary);
+}
+
+.service-card p {
+    color: var(--light-text);
+    margin-bottom: 20px;
+}
+
+.service-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+    padding-top: 0;
+}
+
+.service-details.active {
+    max-height: 500px;
+    padding-top: 20px;
+}
+
+.service-details ul {
+    margin-bottom: 20px;
+    padding-left: 20px;
+}
+
+.service-details li {
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 15px;
+}
+
+.service-details li:before {
+    content: "•";
+    color: var(--primary);
+    position: absolute;
+    left: 0;
+}
+
+/* CTA секция */
+.service-cta {
+    background-color: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 60px 0;
+    margin-top: 40px;
+}
+
+.service-cta h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.service-cta p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 25px;
+}</style>
+        </head>
+        <body>
+            
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги | Менталис</title>
+    <link rel="stylesheet" href="../styles/services.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+
+    <header class="services-header">
+        <div class="container">
+            <a href="index.html" class="logo"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Менталис</font></font></a>
+            <nav>
+                <a href="index.html"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Главная </font></font></a>
+                <a href="services.html" class="active"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Услуги </font></font></a>
+                <a href="about.html"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">О расстройствах </font></font></a>
+                <a href="specialists.html"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Специалисты</font></font></a>
+            </nav>
+            <button class="btn btn-primary"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Записаться</font></font></button>
+        </div>
+    </header>
+
+    <section class="services-hero">
+        <div class="container">
+            <h1><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Наши услуги</font></font></h1>
+            <p><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Профессиональная помощь для вашего психического здоровья</font></font></p>
+        </div>
+    </section>
+
+    <section class="services-list">
+        <div class="container">
+            <div class="service-cards">
+                <!-- Карточка 1 -->
+                <div class="service-card" data-service="therapy" style="opacity: 1; transform: translateY(0px);">
+                    <div class="icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Индивидуальная терапия</font></font></h3>
+                    <p><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Персональные сессии с опытными специалистами</font></font></p>
+                    <button class="btn btn-outline"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Подробнее</font></font></button>
+                    <div class="service-details">
+                        <ul>
+                            <li><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Когнитивно-поведенческая терапия</font></font></li>
+                            <li><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Психоаналитический подход</font></font></li>
+                            <li><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Решение конкретных проблем</font></font></li>
+                        </ul>
+                        <a href="therapy.html" class="btn btn-primary"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Записаться</font></font></a>
+                    </div>
+                </div>
+
+                <!-- Карточка 2 -->
+                <div class="service-card" data-service="diagnostics" style="opacity: 1; transform: translateY(0px);">
+                    <div class="icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Диагностика</font></font></h3>
+                    <p><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Комплексное заключение и анализ</font></font></p>
+                    <button class="btn btn-outline"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Подробнее</font></font></button>
+                    <div class="service-details">
+                        <ul>
+                            <li><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Психодиагностические тесты</font></font></li>
+                            <li><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Клиническое интервью</font></font></li>
+                            <li><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Рекомендации от частных лиц</font></font></li>
+                        </ul>
+                        <a href="diagnostics.html" class="btn btn-primary"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Записаться</font></font></a>
+                    </div>
+                </div>
+
+                <!-- Карточка 3 -->
+                <div class="service-card" data-service="support" style="opacity: 1; transform: translateY(0px);">
+                    <div class="icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Групповая терапия</font></font></h3>
+                    <p><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Поддержка в кругу единомышленников</font></font></p>
+                    <button class="btn btn-outline"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Подробнее</font></font></button>
+                    <div class="service-details">
+                        <ul>
+                            <li><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Группы по интересам</font></font></li>
+                            <li><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Анонимные встречи</font></font></li>
+                            <li><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Обмен опытом</font></font></li>
+                        </ul>
+                        <a href="support.html" class="btn btn-primary"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Записаться</font></font></a>
+                    </div>
+                </div>
+
+                <!-- Карточка 4 -->
+                <div class="service-card" data-service="corporate" style="opacity: 1; transform: translateY(0px);">
+                    <div class="icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Для организаций</font></font></h3>
+                    <p><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Программы для сотрудников</font></font></p>
+                    <button class="btn btn-outline"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Подробнее</font></font></button>
+                    <div class="service-details">
+                        <ul>
+                            <li><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Антистресс-тренинги</font></font></li>
+                            <li><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Профилактика выгорания</font></font></li>
+                            <li><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Корпоративная поддержка</font></font></li>
+                        </ul>
+                        <a href="corporate.html" class="btn btn-primary"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Записаться</font></font></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="service-cta">
+        <div class="container">
+            <h2><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Не знаете, что выбрать?</font></font></h2>
+            <p><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Пройдите наш тест и дайте персональные рекомендации</font></font></p>
+            <button class="btn btn-primary btn-large"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">Пройти тест</font></font></button>
+        </div>
+    </section>
+
+    <script src="../scripts/services.js"></script>
+
+
+            <script>document.addEventListener('DOMContentLoaded', function() {
+    // Раскрытие деталей услуги
+    const serviceCards = document.querySelectorAll('.service-card');
+    
+    serviceCards.forEach(card => {
+        const btn = card.querySelector('.btn-outline');
+        const details = card.querySelector('.service-details');
+        
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Закрываем все открытые карточки
+            document.querySelectorAll('.service-details').forEach(item => {
+                if (item !== details && item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    item.previousElementSibling.textContent = 'Подробнее';
+                }
+            });
+            
+            // Переключаем текущую карточку
+            details.classList.toggle('active');
+            btn.textContent = details.classList.contains('active') ? 'Скрыть' : 'Подробнее';
+        });
+    });
+    
+    // Плавная прокрутка для якорей
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                window.scrollTo({
+                    top: target.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    // Анимация карточек при загрузке
+    const animateCards = () => {
+        const cards = document.querySelectorAll('.service-card');
+        cards.forEach((card, index) => {
+            setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 150 * index);
+        });
+    };
+    
+    // Инициализация анимации
+    setTimeout(animateCards, 300);
+});</script>
+        
+    
+</body>
